@@ -346,6 +346,7 @@
 });
   Object.assign(de, {"Participants rated beauty on their own smartphones while walking.":"Die Teilnehmenden bewerteten die Schönheit der Umgebung beim Gehen auf ihrem eigenen Smartphone.","Illustration of the 0–100 slider":"Schematische Darstellung des Schiebereglers von 0 bis 100"});
   Object.assign(de,{
+  "Try the polygon editor": "Polygon-Editor ausprobieren", "In this simplified version of my editor, mark at least three points around the mural, then close the polygon. This outline defines the area to track across video frames.": "Markiere in dieser vereinfachten Version meines Editors mindestens drei Punkte um das Wandbild und schließe das Polygon. Der Umriss legt fest, welcher Bereich im Video verfolgt wird.", "Close polygon": "Polygon schließen", "Undo": "Zurück", "Clear": "Löschen", "Show example": "Beispiel anzeigen", "Outline complete": "Umriss geschlossen", "Points": "Punkte",
   "From scene video to gaze data": "Vom Szenenvideo zu Blickdaten",
   "As pedestrians move, a mural changes position and size in the camera frame. I built a video analysis pipeline and a browser interface to track these changes and measure when pedestrians look at the artwork.": "Beim Gehen verändern sich Position und Größe eines Wandbilds im Kamerabild. Ich habe eine Analysepipeline und eine Browseroberfläche entwickelt, um diese Veränderungen zu verfolgen und zu messen, wann der Blick auf das Kunstwerk fällt.",
   "Locate": "Erkennen",

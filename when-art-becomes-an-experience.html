@@ -29,6 +29,18 @@
 .route-map figcaption{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap}
 .route-map span{display:flex;align-items:center;gap:.45rem}
 .route-map span:before{content:"";width:1.35rem;height:3px;background:var(--route)}
+
+.study .editor{margin-top:1.4rem;border-block:1px solid var(--line);padding:1rem 0}
+.editor summary{cursor:pointer;font-weight:600}
+.study .editor p{font-size:1rem;margin:1rem 0}
+.editor .editframe{position:relative;width:min(100%,250px);margin:auto}
+.study .editframe img{display:block;width:100%;height:auto;margin:0}
+.editframe svg{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.editor .tools{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:1rem 0 .5rem}
+.editor button{background:transparent;color:inherit;border:1px solid;border-radius:2rem;padding:.6rem .85rem;font:inherit;font-size:.9rem;cursor:pointer}
+.editor button:disabled{opacity:.4;cursor:default}
+.editor button:enabled:hover,.editor button:first-child:enabled{background:#005f56;color:white}
+.editor output{display:block;text-align:center;font-size:.9rem}
 </style></head><body>
 <header class="site-header"><a class="wordmark" href="index.html">TOBIAS EDER</a><a href="index.html#thesis">← All projects</a></header>
 <main class="study">
@@ -38,7 +50,7 @@
 <figure><img class="walk-photo" src="assets/study-1342.jpg" alt="A researcher follows a participant wearing a mobile EEG cap on a Berlin street"><figcaption>Tobias Eder walks behind a study participant, giving directions along the Berlin route.</figcaption></figure></section>
 <section class="field-study"><figure><img class="walk-photo" src="assets/study-1340.jpg" alt="Tobias Eder adjusting a participant’s EEG cap"><figcaption>Tobias Eder fits a study participant with a mobile EEG cap before the walk.</figcaption></figure>
 <div><h2>The Berlin walking study</h2><p>The study examines how urban surroundings relate to aesthetic experience and mood. Participants spent about 15 minutes in each of three settings. We counterbalanced the starting section and walking direction across participants. Participants reported their mood before and after the walk.</p><p>We guided participants at turns without directing their gaze. During the walk, we recorded brain activity with a mobile EEG system and cardiac activity with ECG.</p><figure class="route-map"><a href="assets/berlin-walk.png"><img src="assets/berlin-walk.png" width="816" height="500" loading="lazy" alt="Enlarge the Berlin walking route. Street art in the northeast, greenery in the west and the residential comparison section in the south."></a><figcaption><span style="--route:#df1717">Street art</span><span style="--route:#467e19">Green spaces</span><span style="--route:#34377e">Residential control</span></figcaption></figure></div></section>
-<section><div><p class="project-meta">Mobile eye tracking · Berlin</p><h2>From scene video to gaze data</h2><p>As pedestrians move, a mural changes position and size in the camera frame. I built a video analysis pipeline and a browser interface to track these changes and measure when pedestrians look at the artwork.</p><ol class="gaze-steps"><li><strong>Locate</strong> <span>DINOv2 finds candidate frames. I check the projected reference polygon in the interface before tracking begins.</span></li><li><strong>Track and review</strong> <span>SAM 3 tracks the outlined area across frames. I review the overlays and mark when the target enters and leaves view.</span></li><li><strong>Measure</strong> <span>The pipeline aligns gaze and video timestamps, then measures how long gaze falls within the moving outline while the target is visible.</span></li></ol></div><figure><div class="mural-pair"><img src="assets/thesis-0.jpg" alt="Blue circles across a Berlin apartment façade"><img src="assets/thesis-4.jpg" alt="A painted eye by a doorway"></div><figcaption>Two murals on the Berlin route. The blue outlines mark the areas used to classify gaze.</figcaption></figure></section>
+<section><div><p class="project-meta">Mobile eye tracking · Berlin</p><h2>From scene video to gaze data</h2><p>As pedestrians move, a mural changes position and size in the camera frame. I built a video analysis pipeline and a browser interface to track these changes and measure when pedestrians look at the artwork.</p><ol class="gaze-steps"><li><strong>Locate</strong> <span>DINOv2 finds candidate frames. I check the projected reference polygon in the interface before tracking begins.</span></li><li><strong>Track and review</strong> <span>SAM 3 tracks the outlined area across frames. I review the overlays and mark when the target enters and leaves view.</span></li><li><strong>Measure</strong> <span>The pipeline aligns gaze and video timestamps, then measures how long gaze falls within the moving outline while the target is visible.</span></li></ol></div><figure><div class="mural-pair"><img src="assets/thesis-0.jpg" alt="Blue circles across a Berlin apartment façade"><img src="assets/thesis-4.jpg" alt="A painted eye by a doorway"></div><figcaption>Two murals on the Berlin route. The blue outlines mark the areas used to classify gaze.</figcaption><details class="editor"><summary>Try the polygon editor</summary><p>In this simplified version of my editor, mark at least three points around the mural, then close the polygon. This outline defines the area to track across video frames.</p><div class="editframe"><img src="assets/mural-reference.png" width="250" height="326" loading="lazy" alt="Circular murals on a brick façade in Berlin"><svg viewBox="0 0 250 326" aria-hidden="true"></svg></div><div class="tools"><button type="button">Close polygon</button><button type="button">Undo</button><button type="button">Clear</button><button type="button">Show example</button></div><output aria-live="polite"></output></details></figure></section>
 <section><div><p class="project-meta">Pupil Labs Neon</p><h2>Visual attention to street art</h2><img class="instrument" src="assets/study-neon.png" alt="Pupil Labs Neon eye-tracking glasses with a central scene camera"></div><div><p>The Pupil Labs Neon eye tracker recorded binocular gaze at 200 Hz and first-person video at 30 frames per second. I align gaze samples with video frames to determine when participants looked at each mural and how long it was visible.</p><p>I compare 10 murals with three ordinary façade areas in two steps. First, I estimate the probability that a participant looks at each target. For targets they notice, I then calculate the proportion of visible time spent looking at them. Both analyses account for visibility and competing events such as passing traffic.</p></div></section>
 <section><div><h2>Beauty ratings</h2><figure class="rating-demo"><div class="phone" aria-hidden="true"><b></b><strong>emoTouch</strong><span>100</span><i></i><span>0</span></div><figcaption>emoTouch Web<br><span>Participants rated beauty on their own smartphones while walking.</span><span>Illustration of the 0–100 slider</span></figcaption></figure></div><div><p>During the walk, participants continuously rated the beauty of their surroundings using a vertical slider from 0 to 100 in emoTouch Web on their smartphones. After each section, they gave a separate overall beauty rating on the same scale.</p><p>My primary analysis uses the overall rating for the street art section. I test whether participants who looked at murals longer than expected given their visibility rated the section as more beautiful. Of the 30 participants in the dataset, only those with at least three valid mural encounters qualify for this analysis.</p></div></section>
 <section><div><p class="project-meta">Exploratory analysis</p><h2>Mobile EEG</h2><div class="mobile-kit">
@@ -46,4 +58,52 @@
 <figure><img src="assets/eego-kit.png" alt="Blue EEG amplifier in front of a black backpack beside a tablet and cap"><figcaption>Amplifier and backpack<br><a href="https://www.ant-neuro.com/web/content/69452?unique=a80128eaa1b4796d0376ee53a92de91ffb2b9fd6">ANT Neuro · Example setup</a></figcaption></figure></div></div><div><p>The 64 electrodes in the waveguard cap connected to an ANT Neuro eegoSports EE225 amplifier. Participants carried the recording equipment in a backpack weighing less than 3 kg, allowing us to record brain activity throughout the walk.</p><p>In an exploratory analysis, I plan to align each EEG recording with the onset of eye fixations and compare alpha and theta activity when the same participant looks at murals and ordinary façades.</p></div></section>
 <section id="materials" style="scroll-margin-top:85px"><h2>Research team and materials</h2><div><p>A master’s project at Humboldt University of Berlin in collaboration with the BeMoBIL Lab at Technische Universität Berlin and the University of Vienna. Supervised by Prof. Dr. Rasha Abdel Rahman (HU Berlin) and Prof. Dr. Klaus Gramann (TU Berlin).</p><p class="project-meta">Analysis plan · November 2026</p><div class="thesis-links"><a class="text-link" href="assets/Eder_Preregistration_When-Art-Becomes-An-Experience.pdf">Preregistration (PDF)</a> <a class="text-link" href="assets/Eder_Appendix_When-Art-Becomes-An-Experience.pdf">Appendix (PDF)</a></div></div></section>
 <a class="text-link" href="cv.html#thesis">View CV &amp; research profile</a></main>
-<script src="tobias-i18n.js?v=study11"></script></body></html>
+<script src="tobias-i18n.js?v=study12"></script><script>(()=>{
+const root=document.querySelector('.editor'),svg=root.querySelector('svg'),NS=svg.namespaceURI;
+const [finish,undo,clear,example]=root.querySelectorAll('button');
+let points=[],closed=false,gaze=null;
+function draw(){
+ const de=document.documentElement.lang==='de';
+ root.querySelector('output').textContent=closed?(de?'Umriss geschlossen':'Outline complete'):(de?'Punkte':'Points')+' · '+points.length;
+ finish.disabled=closed||points.length<3;
+ undo.disabled=clear.disabled=!points.length;
+ svg.style.cursor='crosshair';
+
+      svg.replaceChildren();
+      if (!points.length) return;
+      const pl = document.createElementNS(NS, 'polyline');
+      const coords = points.map(p => p.join(',')).join(' ') + (closed ? ' ' + points[0].join(',') : '');
+      pl.setAttribute('points', coords); pl.setAttribute('fill', closed ? 'rgba(0, 220, 255, .15)' : 'none');
+      pl.setAttribute('stroke', '#00d7f5'); pl.setAttribute('stroke-width', '2'); pl.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(pl);
+      points.forEach((p, i) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 3); c.setAttribute('fill', '#00d7f5'); c.setAttribute('stroke', 'white'); c.setAttribute('stroke-width', 1.5); svg.appendChild(c); });
+      
+
+if(closed){
+ const out=root.querySelector('output');
+ out.textContent=de?'Tippe ins Bild, um einen Blickpunkt zu simulieren.':'Tap the image to simulate a gaze point.';
+ if(!gaze)return;
+ const {x,y}=gaze;
+ let inside=false,[a,b]=points[points.length-1];
+ for(const [u,v] of points){
+  if((v>y)!==(b>y) && x<(a-u)*(y-v)/(b-v)+u) inside=!inside;
+  a=u;b=v;
+ }
+ const dot=document.createElementNS(NS,'circle');
+ for(const [key,value] of Object.entries({cx:x,cy:y,r:5,fill:'#e2ff45',stroke:'#111','stroke-width':2}))dot.setAttribute(key,value);
+ svg.append(dot);
+ out.textContent=de?(inside?'Simulierter Blickpunkt innerhalb des Polygons':'Simulierter Blickpunkt außerhalb des Polygons'):(inside?'Simulated gaze point inside the outline':'Simulated gaze point outside the outline');
+}
+}
+svg.onclick=e=>{
+ 
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ if(closed)gaze=p;else points.push([p.x,p.y]);draw();
+};
+finish.onclick=()=>{closed=true;draw()};
+undo.onclick=()=>{gaze=null;if(closed)closed=false;else points.pop();draw()};
+clear.onclick=()=>{gaze=null;points=[];closed=false;draw()};
+example.onclick=()=>{gaze=null;points=[[56,2],[218,68],[228,237],[12,221]];closed=true;draw()};
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+draw();
+})();</script></body></html>
