@@ -157,3 +157,24 @@ p{text-wrap:pretty}
   .main-menu a{display:flex;align-items:center;min-height:44px}
   .footer a,.footer-bottom a,.text-link,.contact-link{display:inline-flex;align-items:center;min-height:44px}
 }
+
+#thesis{scroll-margin-top:110px}
+.thesis-credit{font-size:.92rem;margin-bottom:2rem}
+.thesis-links{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.thesis-links .text-link{margin-top:0}
+
+.mural-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:100%;gap:3px;overflow:hidden}
+.mural-pair img{min-height:0;object-position:50% 60%}
+.study{padding:0 5vw 8vh;max-width:1680px;margin:auto}
+.study section{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;padding:7vh 0;border-bottom:1px solid var(--line);align-items:start}
+.study h1,.study h2{font:400 clamp(2.2rem,4.1vw,5rem)/1 var(--serif);letter-spacing:-.045em;margin:.2em 0;text-wrap:balance}
+.study h1{font-size:clamp(3rem,6vw,7rem)}
+.study p:not(.project-meta){font-size:clamp(1.05rem,1.35vw,1.4rem);line-height:1.55;max-width:60ch}
+.study figure{margin:0}.study .mural-pair{aspect-ratio:1.35}
+.study figcaption{margin-top:12px;font-size:.85rem}
+.study .study-intro{align-items:center}
+@media(max-width:860px){.study section{grid-template-columns:1fr;gap:1rem;padding:4vh 0}.study h1{font-size:clamp(2.5rem,12vw,5rem)}}
+
+.study .walk-photo{display:block;width:100%;height:auto;max-height:76vh;object-fit:cover;object-position:center 42%}
+.study .field-study{align-items:center}
+@media(max-width:860px){.study .field-study figure{order:2}}
